@@ -1,0 +1,55 @@
+# Word Search assignment report
+
+The following information details my Word Search assignment choices and design aswell as
+any drawbacks or flaws during the production of the word search program.
+
+## Feature Extraction (Max 200 Words)
+
+This uses PCA to reduce the feature size to 50. Then uses a form of forward selection which
+uses divergence and multi divergence to add and subtract any data which contains poor divergence
+from other features within the selected list. While the computation was fast, the resulting
+selection of features produced High(39%|16.7%) Low(5.3%|0%). I chose this method of feature 
+selection because I believed it would produce good results with fastish computation times but 
+after spending the majority of the time spent on this project trying to get the feature selection
+section to work well, the end result was subpar due to the feature selection algorithm I 
+implemented after the PCA.
+
+## Letter Classifier (Max 200 Words)
+
+This used the nearest neighbour classifier to produce an array of expected labels. I chose this
+classifier because it produced the best results with my feature extraction algorithm. I tested
+both nearest neighbour and binomial classifier, in which the best result was produced by the nearest
+neighbour. I believe this was due to the selection of features past to the algorithms themselves
+rather than the actual accuracy of the classifiers.
+
+## Word Finder (Max 200 Words)
+
+This function takes the produced list of labels from the letter classifier and iterates through
+each row, column by column, checking in both the horizontal, vertical, and diagonal directions.
+This functioned well, producing 100% accuracy when tested with correct label data but due to the
+inaccuracy of the feature extraction and letter classifier sections this result was never achieved
+using produced labels. Though, the function still functioned impressively with poor labels due to
+the nature of the word search algorithm its self as it returns the most likely positions rather
+than the definite positions.
+
+## Performance
+
+My percentage correctness scores (to 1 decimal place) for the development data are as follows.
+
+High quality data:
+
+- Percentage Letters Correct: 39%
+- Percentage Words Correct: 16.7%
+
+Low quality data:
+
+- Percentage Letters Correct: 5.4%
+- Percentage Words Correct: 0%
+
+## Other information (Optional, Max 100 words)
+
+The biggest mistake I made during this project was the enormous amount of time i spent attempting
+to develop the feature selection algorithm I chose to attempt (Which was implemented 5 or 6
+different ways). Instead, I should have realised the inaccuracy of the method I was attempting to
+implement and choose a separate, hopefully more accurate method, rather than reimplementing the
+same method over and over in an attempt to obtain a better accuracy.
